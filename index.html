@@ -2612,13 +2612,70 @@ body.my-routine-open > .navbar{
 }
 </style>
 
-<style id="r5RemoveNotebookPaperKeepControls">
-/* Requested: remove the entire writing-paper area in every Routing 5 topic; keep toolbar and bottom page navigation. */
-#r5dnOverlay .r5dn-paper{display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;overflow:hidden!important;}
-#r5dnOverlay .r5dn-tools{display:flex!important;}
-#r5dnOverlay .r5dn-bottom-nav{display:flex!important;margin-top:8px!important;}
-#r5dnOverlay .r5dn-status{display:block!important;}
+
+
+<!-- PREMIUM AMOLED NEON THEME OVERRIDE: visual-only layer; original app logic preserved -->
+<meta name="theme-color" content="#000000">
+<style id="premium-amoled-neon-theme">
+:root{
+ --amoled:#000;--surface:#080b13;--surface2:#0d1220;--cyan:#00eaff;--blue:#3985ff;
+ --purple:#b45cff;--pink:#ff4fd8;--green:#00f0a0;--orange:#ffad42;--gold:#ffd45c;
+ --line:rgba(91,220,255,.34);--muted:#aab6ca;
+ color-scheme:dark;
+}
+html{background:#000!important;scrollbar-color:#176c91 #05070c}
+body{background:#000!important;color:#f5f8ff!important}
+body::before{background-color:#000!important}
+/* Rich black surfaces and cards */
+:is(header,nav,main,section,article,aside,footer,[class*="card"],[class*="panel"],[class*="box"],[class*="container"],[class*="dashboard"],[class*="menu"],[class*="modal-content"]){
+ color:inherit;
+}
+:is(.card,.dashboard-card,.feature-card,.menu-card,.subject-card,.topic-card,.routine-card,.quiz-card,[class*="-card"]){
+ background:linear-gradient(145deg,rgba(14,20,35,.96),rgba(5,8,16,.98))!important;
+ border-color:rgba(0,225,255,.28)!important;
+ box-shadow:0 0 0 1px rgba(0,225,255,.035),0 8px 26px rgba(0,0,0,.48),0 0 18px rgba(0,210,255,.075)!important;
+}
+/* Buttons: consistent vivid neon treatment */
+button,.button,[role="button"],input[type="button"],input[type="submit"]{
+ color:#fff!important;background:linear-gradient(135deg,#102c42,#14204a 58%,#25123c)!important;
+ border:1px solid rgba(0,234,255,.62)!important;border-radius:13px!important;
+ box-shadow:0 0 9px rgba(0,234,255,.18),inset 0 1px 0 rgba(255,255,255,.09)!important;
+ text-shadow:0 0 8px rgba(130,235,255,.35);
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+button:active,.button:active,[role="button"]:active,input[type="button"]:active,input[type="submit"]:active{transform:scale(.975);filter:brightness(1.18)}
+button:focus-visible,.button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan)!important;outline-offset:3px}
+/* Distinct section accents */
+:is([class*="routine"],#myRoutineModal) button{border-color:rgba(0,240,160,.62)!important;box-shadow:0 0 10px rgba(0,240,160,.16)!important}
+:is([class*="quiz"],[id*="quiz"],[class*="subject"]) button{border-color:rgba(255,173,66,.62)!important;box-shadow:0 0 10px rgba(255,173,66,.15)!important}
+:is([class*="notebook"],[id*="notebook"],[class*="routing"]) button{border-color:rgba(180,92,255,.62)!important;box-shadow:0 0 10px rgba(180,92,255,.16)!important}
+:is([class*="jaap"],[id*="jaap"],[class*="mantra"],[id*="saamb"]) button{border-color:rgba(255,79,216,.62)!important;box-shadow:0 0 10px rgba(255,79,216,.15)!important}
+/* Inputs and selectors */
+input:not([type="checkbox"]):not([type="radio"]),select,textarea{
+ background:#080d18!important;color:#f4f8ff!important;border:1px solid rgba(0,220,255,.35)!important;border-radius:10px!important;
+}
+input::placeholder,textarea::placeholder{color:#8190a8!important}
+/* Text hierarchy */
+h1,h2,h3{color:#f6fbff;text-shadow:0 0 14px rgba(0,220,255,.18)}
+a{color:#58dcff}
+small,.muted,.subtitle{color:#aab6ca}
+hr{border-color:rgba(0,225,255,.2)!important}
+/* Pills, badges, progress and selected states */
+:is(.active,.selected,[aria-current="page"],[aria-pressed="true"],[class*="active"]){filter:saturate(1.18)}
+progress{accent-color:var(--cyan)}
+::selection{background:rgba(0,234,255,.35);color:#fff}
+/* Subtle ambient color around major panels without sacrificing true black */
+:is(#myRoutineModal,.my-routine-card,[class*="dashboard"],[class*="main-card"]){
+ background-color:#03050a;
+}
+@media(prefers-reduced-motion:no-preference){
+ button:hover,.button:hover,[role="button"]:hover{box-shadow:0 0 15px rgba(0,234,255,.32),0 0 28px rgba(180,92,255,.12)!important;filter:brightness(1.12)}
+}
+@media(max-width:600px){
+ button,.button,[role="button"],input[type="button"],input[type="submit"]{min-height:38px}
+}
 </style>
+
 </head>  <body>  <div id="progress"></div>
 
 <div id="toast" class="toast"></div>  <!-- ================= NAVBAR ================= -->  <nav class="navbar">
@@ -14381,7 +14438,7 @@ window.addEventListener("resize",()=>{if(oldBookPdf&&!oldBookRendering){finishOl
           <button class="routine-switch-number routine-switch-five" onclick="openRoutineRoute45(5)">4</button>
         </div>
         <div class="routine-inline-title"><span id="routineMissionNumber">1</span> <span id="routineMissionTitle">साधना / भक्ति</span></div>
-        <div class="routine-streak-wrap" id="routineStreakWrap"><span id="routineStreakDate" class="routine-streak-date">25-11-2026</span><button type="button" id="routineStreakButton" class="routine-streak-button" onclick="startOrShow5000Streak()">🔥 Day 1 / 25000</button><span id="routineStreakPercent" class="routine-streak-percent">0%</span></div>
+        <div class="routine-streak-wrap" id="routineStreakWrap"><span id="routineStreakDate" class="routine-streak-date">01-12-2026</span><button type="button" id="routineStreakButton" class="routine-streak-button" onclick="startOrShow5000Streak()">🔥 Day 1 / 25000</button><span id="routineStreakPercent" class="routine-streak-percent">0%</span></div>
         <div id="routineTodayGoal" class="routine-today-goal"><span>🎯 Today's Goal</span><b id="routineTodayGoalCount">0 / 0</b><i><em id="routineTodayGoalBar"></em></i></div>
         <div id="routineMissionItems" class="routine-mission-items"></div>
       </div>
@@ -14395,7 +14452,7 @@ window.addEventListener("resize",()=>{if(oldBookPdf&&!oldBookRendering){finishOl
           <button class="routine-switch-number routine-switch-four" onclick="openRoutineRoute45(4)">3</button>
           <button class="routine-switch-number routine-switch-five" onclick="openRoutineRoute45(5)">4</button>
         </div>
-        <div class="routine-streak-wrap" id="brahmanStreakWrap"><span id="brahmanStreakDate" class="routine-streak-date">25-11-2026</span><button type="button" id="brahmanStreakButton" class="routine-streak-button" onclick="startOrShow5000Streak()">🔥 Day 1 / 25000</button><span id="brahmanStreakPercent" class="routine-streak-percent">0%</span></div>
+        <div class="routine-streak-wrap" id="brahmanStreakWrap"><span id="brahmanStreakDate" class="routine-streak-date">01-12-2026</span><button type="button" id="brahmanStreakButton" class="routine-streak-button" onclick="startOrShow5000Streak()">🔥 Day 1 / 25000</button><span id="brahmanStreakPercent" class="routine-streak-percent">0%</span></div>
         <div id="brahmanTodayGoal" class="routine-today-goal"><span>🎯 Today's Goal</span><b id="brahmanTodayGoalCount">0 / 52</b><i><em id="brahmanTodayGoalBar"></em></i></div>
         <div id="myRoutineItems"></div>
         <div class="my-routine-note">✓ चेक करने के बाद टास्क इसी लाइन में रहेगा और हमेशा के लिए लॉक रहेगा।</div>
@@ -14725,7 +14782,7 @@ window.addEventListener("resize",()=>{if(oldBookPdf&&!oldBookRendering){finishOl
  const STREAK_TOTAL=25000;
  function streakDateValue(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());}
  function getStreakDay(){
-   const start=new Date('2026-11-25T00:00:00');
+   const start=new Date('2026-12-01T00:00:00');
    const now=new Date();
    if(Number.isNaN(start.getTime()))return 0;
    const days=Math.floor((streakDateValue(now)-streakDateValue(start))/86400000);
@@ -14739,14 +14796,14 @@ window.addEventListener("resize",()=>{if(oldBookPdf&&!oldBookRendering){finishOl
    const wrapIds=['routineStreakWrap','brahmanStreakWrap'];
    const pct=day?Math.round(day*100/STREAK_TOTAL):0;
    const now=new Date();
-   const dateText='25-11-2026';
+   const dateText='01-12-2026';
    buttonIds.forEach(id=>{const b=document.getElementById(id);if(b)b.textContent='🔥 Day '+day+' / '+STREAK_TOTAL;});
    dateIds.forEach(id=>{const x=document.getElementById(id);if(x)x.textContent=dateText;});
    percentIds.forEach(id=>{const x=document.getElementById(id);if(x)x.textContent=pct+'%';});
    wrapIds.forEach(id=>{const w=document.getElementById(id);if(w)w.classList.toggle('is-idle',!day);});
  }
  window.startOrShow5000Streak=function(){
-   localStorage.setItem(STREAK_KEY,'2026-11-25');
+   localStorage.setItem(STREAK_KEY,'2026-12-01');
    update5000Streak();
  };
  function render(){
@@ -15148,14 +15205,14 @@ window.addEventListener("resize",()=>{if(oldBookPdf&&!oldBookRendering){finishOl
 <script id="routine4-final-fix-script">
 (function(){
 'use strict';
-const START={y:2026,m:10,d:25};
+const START={y:2026,m:11,d:1};
 const OLD_KEY='routine4RunningDates_v4';
 const KEY='routine4RunningDates_v5';
 try{if(!localStorage.getItem('routine4ResetFor20261125_v3')){const old=localStorage.getItem(OLD_KEY);if(old!==null)localStorage.setItem('routine4RunningDates_v4_backup_before_20261125',old);localStorage.removeItem(OLD_KEY);localStorage.removeItem('routine4RunningDates_v3');localStorage.setItem('routine4ResetFor20261125_v3','1')}}catch(e){}
 const months=['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
 const days=['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
 const colors=['#0877df','#8425d5','#dd650b','#0a91c7','#bd28d2','#0b9b76','#e07b12','#246ee8','#9b2be0','#0a8fca','#c85a12','#2d7ce8'];
-let state={year:2026,month:10};
+let state={year:2026,month:11};
 function pad(n){return String(n).padStart(2,'0')}
 function iso(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d)}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
@@ -15166,7 +15223,7 @@ function todayDate(){const t=new Date();return new Date(t.getFullYear(),t.getMon
 function canClick(y,m,d){const dt=new Date(y,m,d),t=todayDate();return started(y,m,d)&&dt.getTime()===t.getTime()}
 function done(k){return !!load()[k]}
 function setDone(k){const x=load();x[k]=1;save(x)}
-function monthStats(y,m){let total=daysInMonth(y,m);if(y===2026&&m===10) total=6;let n=0;const x=load();for(let d=1;d<=daysInMonth(y,m);d++){if(y===2026&&m===10&&d<25)continue;if(x[iso(y,m,d)])n++}return {done:n,total,pct:total?Math.round(n*100/total):0}}
+function monthStats(y,m){let total=daysInMonth(y,m);if(y===2026&&m===11) total=31;let n=0;const x=load();for(let d=1;d<=daysInMonth(y,m);d++){if(y===2026&&m===11&&d<1)continue;if(x[iso(y,m,d)])n++}return {done:n,total,pct:total?Math.round(n*100/total):0}}
 function yearStats(y){let total=0,n=0;for(let m=0;m<12;m++){const s=monthStats(y,m);total+=s.total;n+=s.done}return {done:n,total,pct:total?Math.round(n*100/total):0}}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function render(){
@@ -15180,10 +15237,10 @@ function render(){
  const yearWrap=el('div','r4-picker-wrap');const yearLabel=el('div','r4-picker-label r4-year-label','📅 Year');
  const yearSel=document.createElement('select');yearSel.className='r4-direct-select';yearSel.setAttribute('aria-label','Choose year');
  for(let y=2026;y<=3000;y++){const o=document.createElement('option');o.value=y;o.textContent=String(y);if(y===state.year)o.selected=true;yearSel.append(o)}
- yearSel.onchange=()=>{state.year=+yearSel.value;state.month=state.year===2026?10:0;render()};yearWrap.append(yearLabel,yearSel);
+ yearSel.onchange=()=>{state.year=+yearSel.value;state.month=state.year===2026?11:0;render()};yearWrap.append(yearLabel,yearSel);
  const monthWrap=el('div','r4-picker-wrap');const monthLabel=el('div','r4-picker-label r4-month-label','🗓️ Month');
  const monthSel=document.createElement('select');monthSel.className='r4-direct-select';monthSel.setAttribute('aria-label','Choose month');
- const firstMonth=state.year===2026?10:0;
+ const firstMonth=state.year===2026?11:0;
  for(let m=firstMonth;m<12;m++){const o=document.createElement('option');o.value=m;o.textContent=months[m];if(m===state.month)o.selected=true;monthSel.append(o)}
  monthSel.onchange=()=>{state.month=+monthSel.value;render()};monthWrap.append(monthLabel,monthSel);
  chooser.append(yearWrap,monthWrap);controls.append(chooser);
@@ -15193,10 +15250,10 @@ function render(){
  historyNote.innerHTML='<span>📚 </span><span class="r4-history-rainbow">यहाँ हर साल की हिस्ट्री उपलब्ध है</span><span> 📚</span>';
  controls.append(historyNote);
  scroll.append(controls);
- const firstCardMonth=state.year===2026?10:0;
+ const firstCardMonth=state.year===2026?11:0;
  for(let m=firstCardMonth;m<12;m++){const s=monthStats(state.year,m),card=el('div','r4-month-card'+(m===state.month?' active':''));card.dataset.month=m;const nm=el('div','r4-month-name','📅 '+months[m]+' '+state.year);const body=el('div','r4-month-body');const ring=el('div','r4-ring');ring.style.setProperty('--p',s.pct+'%');ring.append(el('b',null,s.done+'/'+s.total));const mini=el('div','r4-mini');mini.innerHTML='<strong>'+s.pct+'%</strong>'+s.total+' Days';body.append(ring,mini,el('span','r4-run','🏃'));card.append(nm,body);card.onclick=()=>{state.month=m;render()};strip.append(card)}
- const s=monthStats(state.year,state.month);const main=el('div','r4-main');const mh=el('div','r4-main-head');const mt=el('div');mt.append(el('div','r4-main-title','📅 '+months[state.month]+' '+state.year));let rangeStart=state.year===2026&&state.month===10?'25 नवंबर':'1 '+months[state.month];mt.append(el('span','r4-range',rangeStart+' – '+daysInMonth(state.year,state.month)+' '+months[state.month]));const mr=el('div','r4-main-ring');const rr=el('div','r4-ring');rr.style.setProperty('--p',s.pct+'%');rr.append(el('b',null,s.done+'/'+s.total));mr.append(rr,el('span','r4-run','🏃'));mh.append(mt,mr);main.append(mh);
- const grid=el('div','r4-date-grid');const data=load();for(let d=1;d<=daysInMonth(state.year,state.month);d++){if(state.year===2026&&state.month===10&&d<25)continue;const k=iso(state.year,state.month,d);const row=el('label','r4-date');if(data[k]){row.classList.add('done');continue}const active=canClick(state.year,state.month,d);if(active)row.classList.add('active');else row.classList.add('locked');const cb=document.createElement('input');cb.type='checkbox';cb.disabled=!active;cb.checked=false;cb.onchange=()=>{if(cb.checked&&active){setDone(k);render()}};const info=el('div','r4-date-info');info.append(el('div','r4-date-main',d+'-'+pad(state.month+1)+'-'+state.year));info.append(el('div','r4-date-day',days[new Date(state.year,state.month,d).getDay()]));row.append(cb,info,el('span','r4-run','🏃'));grid.append(row)}main.append(grid);const legend=el('div','r4-legend');legend.append(el('div',null,'🟢 Completed'),el('div',null,'⬜ Pending'),el('div',null,'🏃 Today'),el('div',null,'🏃 Future Date'));main.append(legend);scroll.append(main);
+ const s=monthStats(state.year,state.month);const main=el('div','r4-main');const mh=el('div','r4-main-head');const mt=el('div');mt.append(el('div','r4-main-title','📅 '+months[state.month]+' '+state.year));let rangeStart=state.year===2026&&state.month===11?'1 दिसंबर':'1 '+months[state.month];mt.append(el('span','r4-range',rangeStart+' – '+daysInMonth(state.year,state.month)+' '+months[state.month]));const mr=el('div','r4-main-ring');const rr=el('div','r4-ring');rr.style.setProperty('--p',s.pct+'%');rr.append(el('b',null,s.done+'/'+s.total));mr.append(rr,el('span','r4-run','🏃'));mh.append(mt,mr);main.append(mh);
+ const grid=el('div','r4-date-grid');const data=load();for(let d=1;d<=daysInMonth(state.year,state.month);d++){if(state.year===2026&&state.month===11&&d<1)continue;const k=iso(state.year,state.month,d);const row=el('label','r4-date');if(data[k]){row.classList.add('done');continue}const active=canClick(state.year,state.month,d);if(active)row.classList.add('active');else row.classList.add('locked');const cb=document.createElement('input');cb.type='checkbox';cb.disabled=!active;cb.checked=false;cb.onchange=()=>{if(cb.checked&&active){setDone(k);render()}};const info=el('div','r4-date-info');info.append(el('div','r4-date-main',d+'-'+pad(state.month+1)+'-'+state.year));info.append(el('div','r4-date-day',days[new Date(state.year,state.month,d).getDay()]));row.append(cb,info,el('span','r4-run','🏃'));grid.append(row)}main.append(grid);const legend=el('div','r4-legend');legend.append(el('div',null,'🟢 Completed'),el('div',null,'⬜ Pending'),el('div',null,'🏃 Today'),el('div',null,'🏃 Future Date'));main.append(legend);scroll.append(main);
  app.append(scroll);box.append(app);
  setTimeout(()=>{const active=strip.querySelector('.active');if(active)active.scrollIntoView({behavior:'auto',block:'nearest',inline:'center'})},0);
 }
@@ -15257,7 +15314,7 @@ window.addEventListener('load',()=>{const b=document.getElementById('routineRout
   function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   /* Keep the diary's page dates anchored to the original first diary day, not today's date. */
   const START_KEY='routine5DiaryStartDate_v2';
-  function diaryStartDate(){const v='2026-11-25';try{localStorage.setItem(START_KEY,v)}catch(e){}return v}
+  function diaryStartDate(){const v='2026-12-01';try{localStorage.setItem(START_KEY,v)}catch(e){}return v}
   function loadDiary(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
   function saveDiary(data){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
   function pageKey(day,page){return day+'|page-'+page}
@@ -15319,7 +15376,7 @@ window.addEventListener('load',()=>{const b=document.getElementById('routineRout
     });
     function updateNav(){prev.disabled=currentPage<=1;next.disabled=currentPage>=TOTAL_PAGES;pageNo.textContent='📖 Page '+currentPage+' / '+TOTAL_PAGES;search.value=''}
     function goToPage(target,direction){target=Math.max(1,Math.min(TOTAL_PAGES,parseInt(target,10)||1));direction=direction||(target>currentPage?'next':'prev');currentPage=target;saveLastPage(currentPage);const day=dateKeyForPage(currentPage);renderPage(list,day,currentPage,direction);date.textContent='📅 '+dateLabelForPage(currentPage);updateNav();list.scrollTop=0}
-    function searchDateOrPage(){const raw=search.value.trim();if(!raw)return;const m=raw.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);if(m){const d=new Date(Number(m[3]),Number(m[2])-1,Number(m[1]));if(d.getFullYear()!==Number(m[3])||d.getMonth()!==Number(m[2])-1||d.getDate()!==Number(m[1])){alert('कृपया सही तारीख DD/MM/YYYY में लिखें।');return;}const start=dateForPage(1);const diff=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(start.getFullYear(),start.getMonth(),start.getDate()))/86400000);if(diff<0||diff>=TOTAL_PAGES){alert('यह तारीख 20/11/2026 से शुरू होने वाले 5000 पेज की सीमा में नहीं है।');return;}goToPage(diff+1);return;}if(/^\d+$/.test(raw)){goToPage(raw);return;}alert('तारीख DD/MM/YYYY में लिखें, जैसे 11/10/2028; या पेज नंबर लिखें।');}
+    function searchDateOrPage(){const raw=search.value.trim();if(!raw)return;const m=raw.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);if(m){const d=new Date(Number(m[3]),Number(m[2])-1,Number(m[1]));if(d.getFullYear()!==Number(m[3])||d.getMonth()!==Number(m[2])-1||d.getDate()!==Number(m[1])){alert('कृपया सही तारीख DD/MM/YYYY में लिखें।');return;}const start=dateForPage(1);const diff=Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(start.getFullYear(),start.getMonth(),start.getDate()))/86400000);if(diff<0||diff>=TOTAL_PAGES){alert('यह तारीख 01/12/2026 से शुरू होने वाले 5000 पेज की सीमा में नहीं है।');return;}goToPage(diff+1);return;}if(/^\d+$/.test(raw)){goToPage(raw);return;}alert('तारीख DD/MM/YYYY में लिखें, जैसे 11/10/2028; या पेज नंबर लिखें।');}
     function go(dir){goToPage(currentPage+(dir==='next'?1:-1),dir)}
     prev.onclick=()=>go('prev');next.onclick=()=>go('next');searchBtn.onclick=searchDateOrPage;search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchDateOrPage()}});nav.append(prev,searchWrap,next);
     const bottom=document.createElement('div');bottom.className='r5-bottom';const sign=document.createElement('div');sign.className='r5-sign';sign.textContent='राकेश मिश्रा';const hint=document.createElement('span');hint.className='r5-hint';hint.textContent='आज का नोट अपने-आप सेव होगा • पुराने पेज केवल पढ़ने के लिए • कुल 5000 पेज';bottom.append(sign,hint);
@@ -15640,7 +15697,31 @@ window.addEventListener('load',()=>{const b=document.getElementById('routineRout
 })();
 </script>
 
-\n<script id="routingUiCorrectionPatch">\n(function(){\n function fixRoutineButtons(){\n  document.querySelectorAll('.routine-switch-actions').forEach(function(bar){\n   var more=bar.querySelector('.more-routing-trigger');\n   if(more){\n    Array.from(bar.children).forEach(function(el){\n     if(el===more)return;\n     var t=(el.textContent||'').trim();\n     if(/^6$/.test(t) && (el.classList.contains('routine-switch-number') || el.classList.contains('routine-route-number') || el.tagName==='BUTTON')) el.remove();\n    });\n   }\n   bar.style.display='flex';bar.style.flexWrap='wrap';bar.style.alignItems='center';bar.style.gap='8px';bar.style.padding='8px';bar.style.maxWidth='100%';bar.style.boxSizing='border-box';\n   var close=Array.from(bar.children).find(function(el){return (el.textContent||'').trim()==='बंद करें'});\n   var restart=Array.from(bar.children).find(function(el){return (el.textContent||'').includes('फिर से करें')});\n   [close,restart].forEach(function(el){if(el){el.style.flex='0 1 auto';el.style.minWidth='0';el.style.maxWidth='100%';el.style.whiteSpace='nowrap';el.style.margin='0';}});\n  });\n }\n if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixRoutineButtons);else fixRoutineButtons();\n window.addEventListener('load',fixRoutineButtons);\n new MutationObserver(fixRoutineButtons).observe(document.body,{childList:true,subtree:true});\n setInterval(fixRoutineButtons,1200);\n})();\n</script>\n
+
+<script id="routingUiCorrectionPatch">
+(function(){
+ function fixRoutineButtons(){
+  document.querySelectorAll('.routine-switch-actions').forEach(function(bar){
+   var more=bar.querySelector('.more-routing-trigger');
+   if(more){
+    Array.from(bar.children).forEach(function(el){
+     if(el===more)return;
+     var t=(el.textContent||'').trim();
+     if(/^6$/.test(t) && (el.classList.contains('routine-switch-number') || el.classList.contains('routine-route-number') || el.tagName==='BUTTON')) el.remove();
+    });
+   }
+   bar.style.display='flex';bar.style.flexWrap='wrap';bar.style.alignItems='center';bar.style.gap='8px';bar.style.padding='8px';bar.style.maxWidth='100%';bar.style.boxSizing='border-box';
+   var close=Array.from(bar.children).find(function(el){return (el.textContent||'').trim()==='बंद करें'});
+   var restart=Array.from(bar.children).find(function(el){return (el.textContent||'').includes('फिर से करें')});
+   [close,restart].forEach(function(el){if(el){el.style.flex='0 1 auto';el.style.minWidth='0';el.style.maxWidth='100%';el.style.whiteSpace='nowrap';el.style.margin='0';}});
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixRoutineButtons);else fixRoutineButtons();
+ window.addEventListener('load',fixRoutineButtons);
+ new MutationObserver(fixRoutineButtons).observe(document.body,{childList:true,subtree:true});
+ setInterval(fixRoutineButtons,1200);
+})();
+</script>\n
 
 <style id="more-next-to-routing4-final-fix">
 /* Keep More directly beside Routing 4 on the same horizontal row on phones. */
@@ -15930,6 +16011,40 @@ window.addEventListener('load',()=>{const b=document.getElementById('routineRout
 }
 </style>
 
+
+<!-- USER REQUEST: English button labels + Back returns to website home -->
+<script id="routine-english-buttons-and-home-back">
+(function(){
+  function englishRoutineButtons(){
+    document.querySelectorAll('#routineMissionScreen button, #brahmanRoutineScreen button, #routineRoute4Screen button, #routineRoute5Screen button, #moreRoutingsOverlay button').forEach(function(b){
+      var t=(b.textContent||'').trim();
+      if(t==='बंद करें') b.textContent='Close';
+      else if(t==='↻ फिर से करें') b.textContent='↻ Restart';
+      if(b.getAttribute('aria-label')==='बंद करें') b.setAttribute('aria-label','Close');
+      if(b.title==='बंद करें') b.title='Close';
+    });
+  }
+  function goWebsiteHome(ev){
+    if(ev){ev.preventDefault();ev.stopImmediatePropagation();}
+    if(typeof window.closeMyRoutine==='function'){
+      window.closeMyRoutine();
+    }else{
+      var modal=document.getElementById('myRoutineModal');
+      if(modal){modal.style.display='none';modal.classList.remove('show','active','open','routine-unlocked');}
+      document.body.classList.remove('modal-open');
+    }
+  }
+  document.addEventListener('click',function(ev){
+    var back=ev.target&&ev.target.closest&&ev.target.closest('#myRoutineModal .my-routine-back-btn, #myRoutineModal .universal-routine-back-btn');
+    if(back) goWebsiteHome(ev);
+  },true);
+  window.smartRoutineBack=goWebsiteHome;
+  englishRoutineButtons();
+  var observer=new MutationObserver(englishRoutineButtons);
+  observer.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  setInterval(englishRoutineButtons,900);
+})();
+</script>
 </body>    
 <style id="oldBookTopicDirectFix">
 #oldBookReader .ob-topic-btn{cursor:pointer!important;pointer-events:auto!important;}
@@ -16734,7 +16849,7 @@ window.addEventListener('load',()=>{const b=document.getElementById('routineRout
 <script id="final-fixed-date-day-counter">
 (function(){
   'use strict';
-  var Y=2026, M=10, D=25, TOTAL=25000; // 25-11-2026 = Day 1
+  var Y=2026, M=11, D=1, TOTAL=25000; // 01-12-2026 = Day 1
   function midnight(d){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(); }
   function dayNumber(){
     var start=new Date(Y,M,D);
@@ -16748,16 +16863,16 @@ window.addEventListener('load',()=>{const b=document.getElementById('routineRout
       var el=document.getElementById(id);
       if(el) el.textContent='🔥 Day '+day+' / '+TOTAL;
     });
-    // The displayed start date is permanently fixed at 25-11-2026.
+    // The displayed start date is permanently fixed at 01-12-2026.
     ['routineStreakDate','brahmanStreakDate'].forEach(function(id){
       var el=document.getElementById(id);
-      if(el) el.textContent='25-11-2026';
+      if(el) el.textContent='01-12-2026';
     });
     ['routineStreakPercent','brahmanStreakPercent'].forEach(function(id){
       var el=document.getElementById(id);
       if(el) el.textContent=pct+'%';
     });
-    try{ localStorage.setItem('myRoutine5000DayStart','2026-11-25'); }catch(e){}
+    try{ localStorage.setItem('myRoutine5000DayStart','2026-12-01'); }catch(e){}
   }
   function boot(){ refresh(); setTimeout(refresh,100); setTimeout(refresh,500); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
@@ -17065,7 +17180,7 @@ window.addEventListener('load',()=>{const b=document.getElementById('routineRout
   /* 25000-day mission: 25 Nov 2026 is Day 1. */
   function routineDateOnly(d){ return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(); }
   function update5000DayFinal(){
-    var start = new Date(2026,10,25); // 25 November 2026
+    var start = new Date(2026,11,1); // 25 November 2026
     var now = new Date();
     var diff = Math.floor((routineDateOnly(now)-routineDateOnly(start))/86400000);
     var day = diff < 0 ? 0 : Math.min(25000, diff + 1);
@@ -17074,7 +17189,7 @@ window.addEventListener('load',()=>{const b=document.getElementById('routineRout
       var e=document.getElementById(id); if(e) e.textContent='🔥 Day '+day+' / 25000';
     });
     ['routineStreakDate','brahmanStreakDate'].forEach(function(id){
-      var e=document.getElementById(id); if(e) e.textContent='25-11-2026';
+      var e=document.getElementById(id); if(e) e.textContent='01-12-2026';
     });
     ['routineStreakPercent','brahmanStreakPercent'].forEach(function(id){
       var e=document.getElementById(id); if(e) e.textContent=pct+'%';
@@ -18304,7 +18419,7 @@ setInterval(removeDirectTaskButtons,1500);
 <script id="authoritative-25000-day-counter">
 (function(){
   'use strict';
-  var START_UTC = Date.UTC(2026, 10, 20);
+  var START_UTC = Date.UTC(2026, 11, 1);
   var TOTAL_DAYS = 25000;
   function indiaCalendarDate(){
     try {
@@ -18329,7 +18444,7 @@ setInterval(removeDirectTaskButtons,1500);
     });
     ['routineStreakDate','brahmanStreakDate'].forEach(function(id){
       var el = document.getElementById(id);
-      if (el) el.textContent = '25-11-2026';
+      if (el) el.textContent = '01-12-2026';
     });
     ['routineStreakPercent','brahmanStreakPercent'].forEach(function(id){
       var el = document.getElementById(id);
@@ -18343,5 +18458,27 @@ setInterval(removeDirectTaskButtons,1500);
   setInterval(refreshAuthoritativeCounter, 60000);
   window.update5000Streak = refreshAuthoritativeCounter;
   window.startOrShow5000Streak = refreshAuthoritativeCounter;
+})();
+</script>
+
+<style id="final-home-and-notebook-visibility-fix">
+body.dark-mode .home-devotional{display:block!important;visibility:visible!important;opacity:1!important}
+.home-devotional,.home-mantra-banner,.home-mode-photo.light-home-photo{display:block!important;visibility:visible!important}
+</style>
+<script id="final-home-back-button-fix">
+(function(){
+ function homeView(){
+  var modal=document.getElementById('myRoutineModal');
+  if(modal){modal.style.display='none';modal.classList.remove('show','active','open','routine-unlocked');}
+  document.body.classList.remove('modal-open','my-routine-open');
+  ['routineMissionScreen','brahmanRoutineScreen','routineRoute4Screen','routineRoute5Screen'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.setProperty('display','none','important');});
+  var hero=document.querySelector('.hero');if(hero)hero.style.display='block';
+ }
+ document.addEventListener('click',function(ev){
+  var b=ev.target&&ev.target.closest&&ev.target.closest('#myRoutineModal .my-routine-back-btn,#myRoutineModal .universal-routine-back-btn');
+  if(b){ev.preventDefault();ev.stopPropagation();homeView();}
+ },true);
+ window.smartRoutineBack=homeView;
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',homeView,{once:true});else homeView();
 })();
 </script>
